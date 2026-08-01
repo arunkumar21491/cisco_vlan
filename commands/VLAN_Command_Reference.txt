@@ -1,0 +1,64 @@
+Cisco VLAN Command Reference
+
+ENTER CONFIGURATION MODE
+
+enable configure terminal
+
+CREATE A VLAN
+
+vlan 10 name SALES exit
+
+vlan 20 name HR exit
+
+ASSIGN A PORT TO A VLAN
+
+interface fastEthernet0/1 switchport mode access switchport access vlan
+10 exit
+
+interface fastEthernet0/2 switchport mode access switchport access vlan
+20 exit
+
+CONFIGURE A TRUNK PORT
+
+interface gigabitEthernet0/1 switchport mode trunk switchport trunk
+allowed vlan 10,20 exit
+
+DELETE A VLAN
+
+no vlan 20
+
+REMOVE A PORT FROM A VLAN
+
+interface fastEthernet0/2 no switchport access vlan
+
+VERIFICATION COMMANDS
+
+show vlan brief show interfaces trunk show interfaces switchport show
+mac address-table show running-config show interfaces status
+
+SAVE CONFIGURATION
+
+copy running-config startup-config write memory
+
+PC CONFIGURATION EXAMPLE
+
+PC1 IP Address : 192.168.10.2 Subnet Mask: 255.255.255.0 Gateway :
+192.168.10.1
+
+PC2 IP Address : 192.168.20.2 Subnet Mask: 255.255.255.0 Gateway :
+192.168.20.1
+
+COMMON TROUBLESHOOTING
+
+1.  show vlan brief
+2.  show interfaces trunk
+3.  show interfaces switchport
+4.  show mac address-table
+5.  show running-config
+6.  ping
+
+NOTES
+
+-   Devices in the same VLAN communicate directly.
+-   Devices in different VLANs require Inter-VLAN Routing.
+-   Ensure trunk links carry the required VLANs.
